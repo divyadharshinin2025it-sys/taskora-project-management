@@ -1,0 +1,128 @@
+.animated-background {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(135deg, var(--cream) 0%, var(--canvas-end) 100%);
+}
+
+.animated-background::before,
+.animated-background::after {
+  position: absolute;
+  z-index: 0;
+  inset: -14%;
+  pointer-events: none;
+  content: "";
+}
+
+.animated-background::before {
+  background:
+    radial-gradient(ellipse at 19% 23%, var(--ambient-sage) 0%, transparent 40%),
+    radial-gradient(ellipse at 75% 19%, var(--ambient-forest) 0%, transparent 36%),
+    radial-gradient(ellipse at 50% 77%, var(--ambient-cream) 0%, transparent 44%),
+    linear-gradient(132deg, rgba(23, 107, 82, .025), transparent 44%, rgba(232, 241, 233, .2));
+  filter: blur(30px);
+  opacity: .8;
+  will-change: transform;
+  animation: ambient-mesh-drift 24s ease-in-out infinite alternate;
+}
+
+.animated-background::after {
+  background:
+    radial-gradient(ellipse at 27% 62%, var(--ambient-forest) 0%, transparent 28%),
+    radial-gradient(ellipse at 82% 55%, var(--ambient-sage) 0%, transparent 31%),
+    radial-gradient(ellipse at 55% 15%, var(--ambient-orb) 0%, transparent 22%);
+  filter: blur(38px);
+  opacity: .65;
+  will-change: transform;
+  animation: ambient-light-drift 19s ease-in-out infinite alternate;
+}
+
+.ambient-orb {
+  position: absolute;
+  z-index: 1;
+  display: block;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.ambient-orb-forest {
+  top: -22%;
+  left: -14%;
+  width: min(58vw, 780px);
+  aspect-ratio: 1.15;
+  background: radial-gradient(ellipse, var(--ambient-forest) 0%, transparent 70%);
+  filter: blur(38px);
+  animation: orb-float-one 22s ease-in-out infinite alternate;
+}
+
+.ambient-orb-sage {
+  top: -20%;
+  right: -17%;
+  width: min(55vw, 740px);
+  aspect-ratio: 1.2;
+  background: radial-gradient(ellipse, var(--ambient-sage) 0%, transparent 70%);
+  filter: blur(44px);
+  animation: orb-float-two 18s ease-in-out infinite alternate;
+}
+
+.ambient-orb-cream {
+  bottom: -34%;
+  left: 18%;
+  width: min(68vw, 900px);
+  aspect-ratio: 1.15;
+  background: radial-gradient(ellipse, var(--ambient-cream) 0%, transparent 72%);
+  filter: blur(46px);
+  animation: orb-float-three 25s ease-in-out infinite alternate;
+}
+
+.ambient-orb-light {
+  right: 12%;
+  bottom: 5%;
+  width: min(32vw, 440px);
+  aspect-ratio: 1;
+  background: radial-gradient(circle, var(--ambient-orb) 0%, transparent 70%);
+  filter: blur(24px);
+  animation: orb-float-four 14s ease-in-out infinite alternate;
+}
+
+@keyframes ambient-mesh-drift {
+  from { transform: translate3d(-1.5%, -1%, 0) scale(1); }
+  to { transform: translate3d(1.5%, 1.5%, 0) scale(1.04); }
+}
+
+@keyframes ambient-light-drift {
+  from { transform: translate3d(1.5%, 1%, 0) scale(.98); }
+  to { transform: translate3d(-1.5%, -1.5%, 0) scale(1.03); }
+}
+
+@keyframes orb-float-one {
+  from { transform: translate3d(-2%, 1%, 0) scale(.96); }
+  to { transform: translate3d(3%, 2%, 0) scale(1.06); }
+}
+
+@keyframes orb-float-two {
+  from { transform: translate3d(2%, -1%, 0) scale(1); }
+  to { transform: translate3d(-3%, 2%, 0) scale(1.07); }
+}
+
+@keyframes orb-float-three {
+  from { transform: translate3d(1%, 2%, 0) scale(1); }
+  to { transform: translate3d(-2%, -2%, 0) scale(1.05); }
+}
+
+@keyframes orb-float-four {
+  from { transform: translate3d(2%, 2%, 0) scale(.94); }
+  to { transform: translate3d(-3%, -2%, 0) scale(1.08); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animated-background::before,
+  .animated-background::after,
+  .ambient-orb {
+    animation: none;
+    will-change: auto;
+  }
+}
